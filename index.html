@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala de Likert - Prácticas Preprofesionales</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #101010, #1b1b1b);
+      color: #fff;
+      padding: 25px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: #ffffff;
+      color: #111;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0, 255, 100, 0.35);
+      border: 4px solid #0fa64a;
+    }
+
+    header {
+      background: linear-gradient(135deg, #000000, #b60000);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      position: relative;
+    }
+
+    .logo {
+      width: 150px;
+      display: block;
+      margin: 0 auto 10px auto;
+      background: white;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    header h1 {
+      margin: 8px 0;
+      font-size: 28px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .datos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 25px;
+      background: #e9ffe9;
+      border-bottom: 4px solid #0fa64a;
+    }
+
+    .campo label {
+      font-weight: bold;
+      color: #b60000;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #0fa64a;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .campo input:focus {
+      border-color: #b60000;
+      box-shadow: 0 0 8px rgba(182, 0, 0, 0.4);
+    }
+
+    .escala {
+      padding: 20px 25px;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+
+    .escala span {
+      display: inline-block;
+      margin: 6px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: #0fa64a;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    thead {
+      background: #b60000;
+      color: white;
+    }
+
+    th, td {
+      border: 2px solid #111;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th:first-child,
+    td:first-child {
+      width: 50px;
+      background: #111;
+      color: white;
+      font-weight: bold;
+    }
+
+    td.indicador {
+      text-align: left;
+      font-weight: 500;
+      background: #f7fff7;
+    }
+
+    tbody tr:hover td.indicador {
+      background: #d8ffd8;
+    }
+
+    input[type="radio"] {
+      transform: scale(1.3);
+      accent-color: #0fa64a;
+      cursor: pointer;
+    }
+
+    .acciones {
+      padding: 25px;
+      text-align: center;
+      background: #f3f3f3;
+    }
+
+    button {
+      border: none;
+      padding: 13px 22px;
+      margin: 8px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .calcular {
+      background: #0fa64a;
+      color: white;
+    }
+
+    .limpiar {
+      background: #b60000;
+      color: white;
+    }
+
+    .imprimir {
+      background: #111;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+      opacity: 0.9;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #111;
+      color: white;
+      font-size: 18px;
+      display: none;
+    }
+
+    .barra {
+      width: 100%;
+      background: #ddd;
+      border-radius: 20px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
+    .progreso {
+      height: 24px;
+      width: 0%;
+      background: linear-gradient(90deg, #b60000, #0fa64a);
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 24px;
+      transition: width 0.5s;
+    }
+
+    .nota {
+      color: #0fa64a;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .datos {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 7px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <img src="logo-unl.png" alt="Logo UNL" class="logo">
+      <h1>Escala de Likert Gamificada</h1>
+      <p>Prácticas Preprofesionales - Quinto Ciclo</p>
+    </header>
+
+    <section class="datos">
+      <div class="campo">
+        <label for="nombre">Nombre del estudiante:</label>
+        <input type="text" id="nombre" placeholder="Escribe tu nombre">
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha">
+      </div>
+    </section>
+
+    <section class="escala">
+      <span>1 = Nunca</span>
+      <span>2 = Casi nunca</span>
+      <span>3 = A veces</span>
+      <span>4 = Casi siempre</span>
+      <span>5 = Siempre</span>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Indicadores</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+        </tr>
+      </thead>
+
+      <tbody id="tablaIndicadores"></tbody>
+    </table>
+
+    <section class="acciones">
+      <button class="calcular" onclick="calcularResultado()">Calcular puntaje</button>
+      <button class="limpiar" onclick="limpiarFormulario()">Limpiar</button>
+      <button class="imprimir" onclick="window.print()">Imprimir</button>
+
+      <div class="resultado" id="resultado">
+        <p id="textoResultado"></p>
+
+        <div class="barra">
+          <div class="progreso" id="progreso">0%</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const indicadores = [
+      "Las actividades asignadas durante las prácticas estuvieron relacionadas con la formación académica.",
+      "Tuve oportunidades de aplicar los conocimientos adquiridos en la carrera.",
+      "Las prácticas permitieron comprender mejor el campo profesional.",
+      "Las tareas realizadas fueron acordes al nivel de formación.",
+      "Las prácticas fortalecieron las habilidades profesionales.",
+      "Mejoré mi capacidad para resolver problemas en contextos reales.",
+      "Desarrollé habilidades de comunicación profesional.",
+      "Las prácticas favorecieron mi capacidad para trabajar en equipo.",
+      "Recibí una orientación adecuada por parte del tutor institucional.",
+      "El tutor de prácticas brindó apoyo cuando lo necesité.",
+      "La comunicación con los responsables de la práctica fue efectiva.",
+      "Recibí retroalimentación que contribuyó a mi aprendizaje.",
+      "El ambiente de trabajo favoreció mi aprendizaje.",
+      "Fui tratado con respeto por los miembros de la institución receptora.",
+      "Me sentí integrado al equipo de trabajo.",
+      "La institución proporcionó las condiciones necesarias para desarrollar mis actividades.",
+      "Estoy satisfecho con la experiencia de prácticas preprofesionales.",
+      "Considero que las prácticas contribuyeron a mi crecimiento profesional.",
+      "Recomendaría esta institución como espacio de prácticas para otros estudiantes.",
+      "La experiencia cumplió mis expectativas de formación profesional."
+    ];
+
+    const tabla = document.getElementById("tablaIndicadores");
+
+    indicadores.forEach((indicador, index) => {
+      const fila = document.createElement("tr");
+
+      fila.innerHTML = `
+        <td>${index + 1}</td>
+        <td class="indicador">${indicador}</td>
+        <td><input type="radio" name="pregunta${index}" value="1"></td>
+        <td><input type="radio" name="pregunta${index}" value="2"></td>
+        <td><input type="radio" name="pregunta${index}" value="3"></td>
+        <td><input type="radio" name="pregunta${index}" value="4"></td>
+        <td><input type="radio" name="pregunta${index}" value="5"></td>
+      `;
+
+      tabla.appendChild(fila);
+    });
+
+    function calcularResultado() {
+      let total = 0;
+      let respondidas = 0;
+
+      indicadores.forEach((_, index) => {
+        const seleccion = document.querySelector(`input[name="pregunta${index}"]:checked`);
+
+        if (seleccion) {
+          total += parseInt(seleccion.value);
+          respondidas++;
+        }
+      });
+
+      if (respondidas < indicadores.length) {
+        alert("Por favor responde todos los indicadores antes de calcular.");
+        return;
+      }
+
+      const maximo = indicadores.length * 5;
+      const porcentaje = Math.round((total / maximo) * 100);
+
+      let interpretacion = "";
+
+      if (porcentaje <= 40) {
+        interpretacion = "Nivel bajo de satisfacción.";
+      } else if (porcentaje <= 60) {
+        interpretacion = "Nivel medio de satisfacción.";
+      } else if (porcentaje <= 80) {
+        interpretacion = "Buen nivel de satisfacción.";
+      } else {
+        interpretacion = "Excelente nivel de satisfacción.";
+      }
+
+      document.getElementById("resultado").style.display = "block";
+
+      document.getElementById("textoResultado").innerHTML = `
+        Puntaje obtenido: <span class="nota">${total}</span> / ${maximo}<br>
+        Porcentaje: <span class="nota">${porcentaje}%</span><br>
+        Interpretación: <span class="nota">${interpretacion}</span>
+      `;
+
+      const progreso = document.getElementById("progreso");
+      progreso.style.width = porcentaje + "%";
+      progreso.textContent = porcentaje + "%";
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("nombre").value = "";
+      document.getElementById("fecha").value = "";
+
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+      });
+
+      document.getElementById("resultado").style.display = "none";
+      document.getElementById("progreso").style.width = "0%";
+      document.getElementById("progreso").textContent = "0%";
+    }
+  </script>
+
+</body>
+</html>
